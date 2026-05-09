@@ -59,6 +59,9 @@ final class APIClient: APIClientProtocol {
                 request.setValue(value, forHTTPHeaderField: key)
             }
         }
+        if let body = endpoint.body {
+            request.httpBody = body
+        }
 
         return try await withCheckedThrowingContinuation { continuation in
             session.request(request)

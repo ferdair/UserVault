@@ -2,16 +2,29 @@
 //  UserVaultApp.swift
 //  UserVault
 //
-//  Created by Fernando Dair Sanchez Gomez on 9/5/26.
+//  PR 3 — Presentation Layer
+//  App entry point. Creates dependencies and injects them into ContentView.
 //
 
 import SwiftUI
 
 @main
 struct UserVaultApp: App {
+
+    // MARK: - Dependencies
+
+    /// The app's entry-point dependencies, created once and injected downward.
+    /// `@StateObject` ensures the coordinator lives for the app's lifetime.
+    @StateObject private var coordinator: UserFlowCoordinator = {
+        let repository = UserRepository()
+        return UserFlowCoordinator(repository: repository, locationManager: LocationManager())
+    }()
+
+    // MARK: - Body
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(coordinator: coordinator)
         }
     }
 }

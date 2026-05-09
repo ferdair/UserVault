@@ -359,7 +359,7 @@ Use this to verify architectural alignment in PRs:
 | 2026-05-09 | **PR 2B.1: API Layer (Protocol + Endpoint) merged** | APIClientProtocol + UserEndpoint with Alamofire 5.9.0. 7 tests passing. |
 | 2026-05-09 | **Fix: PhoneValidator regex + test corrections** | PhoneValidator now supports international (+54) and jsonplaceholder (x56442) formats. All 65 tests passing. |
 | 2026-05-09 | **PR 2B.2: APIClient implementation merged** | Alamofire-based APIClient with async/await, error handling (HTTP 404/500, network, decoding), MockURLProtocol for testing. 7 new tests, total 72 tests passing. |
-| 2026-05-09 | **PR 3: Presentation Layer merged** | MVVM + Coordinators: UserFlowCoordinator (NavigationView + hidden NavigationLink), UserList/Detail/Create views + ViewModels, LocationManager. iOS 15.6 compatible (@ObservableObject, @Published). TDD disabled for speed. 10 files, 1035 líneas. BUILD SUCCEEDED. |
+| 2026-05-09 | **PR 4: API Integration merged** | Hybrid online/offline: fetchAll with API fallback to Realm, save/delete sync to API + cache. Network error handling with retry. Fixed Realm upsert pattern (primary key can't change). 5 files modified, BUILD SUCCEEDED. |
 
 **Policy:** This document MUST be updated after each architectural change with:
 - What changed
@@ -377,6 +377,6 @@ Use this to verify architectural alignment in PRs:
 
 ---
 
-**Document version:** 1.9  
+**Document version:** 2.0  
 **Last updated:** 2026-05-09  
 **Maintainer:** UserVault team

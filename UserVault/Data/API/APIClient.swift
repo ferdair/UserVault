@@ -46,6 +46,7 @@ final class APIClient: APIClientProtocol {
 
     // MARK: - APIClientProtocol
 
+    @available(iOS 15.0, *)
     func request<T: Decodable>(_ endpoint: UserEndpoint) async throws -> T {
         guard let url = URL(string: baseURL + endpoint.path) else {
             throw APIClientError.invalidURL
@@ -59,22 +60,31 @@ final class APIClient: APIClientProtocol {
             }
         }
 
-        do {
-            let response = try await session.request(request).validate(statusCode: 200..<300).serializingData().value
-            
-            do {
-                let decoded = try JSONDecoder().decode(T.self, from: response)
-                return decoded
-            } catch {
-                throw APIClientError.decodingError
-            }
-        } catch let error as AFError {
-            if let statusCode = error.responseCode {
-                throw APIClientError.httpError(statusCode: statusCode)
-            }
-            throw APIClientError.networkError
-        } catch {
-            throw APIClientError.networkError
+        return try await withCheckedThrowingContinuation { continuation in
+            session.request(request)
+                .validate(statusCode: 200..<300)
+                .response { response in
+                    if let error = response.error {
+                        if let afError = error.asAFError, let statusCode = afError.responseCode {
+                            continuation.resume(throwing: APIClientError.httpError(statusCode: statusCode))
+                        } else {
+                            continuation.resume(throwing: APIClientError.networkError)
+                        }
+                        return
+                    }
+
+                    guard let data = response.data else {
+                        continuation.resume(throwing: APIClientError.networkError)
+                        return
+                    }
+
+                    do {
+                        let decoded = try JSONDecoder().decode(T.self, from: data)
+                        continuation.resume(returning: decoded)
+                    } catch {
+                        continuation.resume(throwing: APIClientError.decodingError)
+                    }
+                }
         }
     }
 }

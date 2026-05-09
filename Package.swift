@@ -22,7 +22,8 @@ let package = Package(
             dependencies: [
                 "Alamofire",
                 .product(name: "RealmSwift", package: "realm-swift")
-            ]
+            ],
+            path: "UserVault"
         ),
         .testTarget(
             name: "UserVaultTests",
@@ -30,7 +31,8 @@ let package = Package(
                 "UserVault",
                 "Alamofire",
                 .product(name: "RealmSwift", package: "realm-swift")
-            ]
+            ],
+            path: "UserVaultTests"
         ),
     ]
 )

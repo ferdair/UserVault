@@ -3,7 +3,6 @@
 //  UserVault
 //
 //  PR 2C — Realm Persistence Layer
-//  RED phase: Skeleton only. Full properties will be verified by tests.
 //
 
 import Foundation

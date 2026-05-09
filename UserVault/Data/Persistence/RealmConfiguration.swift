@@ -7,7 +7,7 @@
 //
 
 import Foundation
-// import RealmSwift  // TODO: Uncomment when RealmSwift SPM is working
+ import RealmSwift  // TODO: Uncomment when RealmSwift SPM is working
 
 /// Centralized Realm configuration for the application.
 enum RealmConfiguration {

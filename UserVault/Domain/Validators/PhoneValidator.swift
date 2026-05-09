@@ -12,7 +12,9 @@ import Foundation
 struct PhoneValidator: ValidatorProtocol {
     /// Regex pattern for phone validation
     /// Supports: +1-555-123-4567, (555) 123-4567, +54 9 11 1234 5678, 5551234567
-    private let pattern = #"^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,4}[-\s\.]?[0-9]{1,9}$"#
+    /// Also supports jsonplaceholder format: 1-770-736-8031 x56442 (extension with 'x')
+    /// Flexible pattern: digits, spaces, dashes, parentheses, dots, plus sign, and optional extension
+    private let pattern = #"^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{1,4}[-\s\.]?[0-9]{1,4}[-\s\.]?[0-9]{1,4}[-\s\.]?[0-9]{1,9}(\s?[xX]\s?[0-9]{1,6})?$"#
     
     /// Localized error message for invalid phone format
     private let invalidMessage: String

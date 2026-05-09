@@ -66,6 +66,15 @@ final class PhoneValidatorTests: XCTestCase {
         XCTAssertNil(result.errorMessage)
     }
     
+    func testValidJsonPlaceholderFormatPasses() async throws {
+        // jsonplaceholder uses format: "1-770-736-8031 x56442"
+        let validator = PhoneValidator()
+        let result = validator.validate("1-770-736-8031 x56442")
+        
+        XCTAssertTrue(result.isSuccess)
+        XCTAssertNil(result.errorMessage)
+    }
+    
     func testPhoneWithOnlyLettersFails() async throws {
         let validator = PhoneValidator()
         let result = validator.validate("abcdefghij")

@@ -91,10 +91,7 @@ final class UserRepositoryTests: XCTestCase {
     }
 
     // MARK: - save()
-    // TEMPORARILY DISABLED — Fixing variable references
-    // These tests will be re-enabled after fixing realmModel/allUsers declarations
 
-    /*
     func testSaveCreatesNewUser() async throws {
         // Given — a new user
         let user = makeUser(id: 42, name: "New User", email: "new@example.com", phone: "555-0001", city: "Gotham")
@@ -132,7 +129,6 @@ final class UserRepositoryTests: XCTestCase {
         XCTAssertEqual(fetched?.phone, "555-9999")
         XCTAssertEqual(fetched?.city, "New City")
     }
-    */
 
     // MARK: - fetchOne(id:)
 
@@ -174,9 +170,7 @@ final class UserRepositoryTests: XCTestCase {
     }
 
     // MARK: - delete(id:)
-    // TEMPORARILY DISABLED — Fixing variable references
 
-    /*
     func testDeleteSetsIsDeletedToTrue() async throws {
         // Given — a saved user
         let user = makeUser(id: 99, name: "To Delete", email: "todelete@example.com")
@@ -200,12 +194,9 @@ final class UserRepositoryTests: XCTestCase {
         let allUsers = realm.objects(UserRealmModel.self)
         XCTAssertEqual(allUsers.count, 0, "Realm should be unchanged")
     }
-    */
 
     // MARK: - Full CRUD Lifecycle
-    // TEMPORARILY DISABLED — Fixing variable references
 
-    /*
     func testFullCRUDLifecycle() async throws {
         // CREATE
         let user = makeUser(id: 1, name: "Lifecycle", email: "life@example.com", city: "Cycle City")
@@ -240,5 +231,4 @@ final class UserRepositoryTests: XCTestCase {
         XCTAssertNotNil(realmModel, "Record should persist in Realm for audit")
         XCTAssertEqual(realmModel?.isDeleted, true)
     }
-    */
 }

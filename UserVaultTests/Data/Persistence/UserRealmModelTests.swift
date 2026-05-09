@@ -20,7 +20,7 @@ final class UserRealmModelTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        let config = RealmConfiguration.inMemory(identifier: UUID().uuidString)
+        let config = Realm.Configuration(inMemoryIdentifier: UUID().uuidString)
         realm = try! Realm(configuration: config)
     }
 
@@ -33,9 +33,21 @@ final class UserRealmModelTests: XCTestCase {
     // MARK: - Primary Key
 
     func testPrimaryKeyIsId() {
-        // Given — UserRealmModel class definition
-        // Then — primaryKey() returns "id"
-        XCTAssertEqual(UserRealmModel.primaryKey(), "id")
+        // Given — UserRealmModel uses @Persisted(primaryKey: true) on id property
+        // Then — we can query by id as primary key
+        let model = UserRealmModel()
+        model.id = 999
+        model.name = "PK Test"
+        model.email = "pk@test.com"
+        model.city = "Test"
+        
+        try! realm.write {
+            realm.add(model)
+        }
+        
+        let retrieved = realm.object(ofType: UserRealmModel.self, forPrimaryKey: 999)
+        XCTAssertNotNil(retrieved)
+        XCTAssertEqual(retrieved?.id, 999)
     }
 
     // MARK: - Default Values

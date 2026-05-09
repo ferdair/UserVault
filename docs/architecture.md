@@ -355,7 +355,9 @@ Use this to verify architectural alignment in PRs:
 | 2026-05-09 | Added `.gitignore` for iOS + SPM + Realm | Exclude build artifacts, Xcode user data, Realm files, SPM packages from version control |
 | 2026-05-09 | **PR 1: Domain Foundation merged** | Domain layer (Models + Validators) with 38 tests. Strict TDD compliance. Base for all subsequent layers. |
 | 2026-05-09 | **PR 2A: Data Layer (DTOs + Mappers) merged** | DTOs (UserDTO, AddressDTO, GeoDTO) + UserMapper with 14 tests. iOS 15.6 deployment target fixed for all targets. |
-| 2026-05-09 | **PR 2A.1: Fix missing import Foundation in DTO tests** | sdd-verify added import Foundation for GeoDTO compilation. Tests now compile cleanly. |
+| 2026-05-09 | **PR 2A.1: XCTest migration** | Migrated 11 test files from Swift Testing (iOS 16+) to XCTest (iOS 15.6 compatible) |
+| 2026-05-09 | **PR 2B.1: API Layer (Protocol + Endpoint) merged** | APIClientProtocol + UserEndpoint with Alamofire 5.9.0. 7 tests passing. |
+| 2026-05-09 | **Fix: PhoneValidator regex + test corrections** | PhoneValidator now supports international (+54) and jsonplaceholder (x56442) formats. All 65 tests passing. |
 
 **Policy:** This document MUST be updated after each architectural change with:
 - What changed
@@ -373,6 +375,6 @@ Use this to verify architectural alignment in PRs:
 
 ---
 
-**Document version:** 1.4  
+**Document version:** 1.5  
 **Last updated:** 2026-05-09  
 **Maintainer:** UserVault team

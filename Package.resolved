@@ -9,6 +9,24 @@
           "revision": "7595cbcf59809f9977c5f6378500de2ad73b7ddb",
           "version": "5.12.0"
         }
+      },
+      {
+        "package": "RealmDatabase",
+        "repositoryURL": "https://github.com/realm/realm-core.git",
+        "state": {
+          "branch": null,
+          "revision": "cccb3ca9e26ec452a29f2f0d4050d1e38b8a3d43",
+          "version": "14.14.0"
+        }
+      },
+      {
+        "package": "Realm",
+        "repositoryURL": "https://github.com/realm/realm-swift.git",
+        "state": {
+          "branch": null,
+          "revision": "1c105d34f25af7851c5a3ff146be006de247a6b4",
+          "version": "10.54.6"
+        }
       }
     ]
   },

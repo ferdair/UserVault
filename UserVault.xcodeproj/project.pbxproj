@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D12C5C592FAFC76100C73406 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5AC02FAF79A500C73406 /* Alamofire */; };
+		D12C5C5A2FAFC76100C73406 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5AC02FAF79A500C73406 /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		D12C5AA32FAF79A500C73406 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D12C5C592FAFC76100C73406 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,6 +65,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D12C5C5A2FAFC76100C73406 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -199,6 +206,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				D12C5D212FAFD48D00C73406 /* XCRemoteSwiftPackageReference "realm-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D12C5A962FAF79A300C73406 /* Products */;
@@ -272,25 +280,6 @@
 			targetProxy = D12C5AAD2FAF79A500C73406 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.9.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		D12C5AC02FAF79A500C73406 /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
-		};
-/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D12C5AB42FAF79A500C73406 /* Debug */ = {
@@ -598,6 +587,33 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.9.0;
+			};
+		};
+		D12C5D212FAFD48D00C73406 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift.git";
+			requirement = {
+				branch = community;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D12C5AC02FAF79A500C73406 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D12C5A8D2FAF79A300C73406 /* Project object */;
 }

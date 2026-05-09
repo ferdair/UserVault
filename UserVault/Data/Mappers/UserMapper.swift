@@ -8,7 +8,7 @@
 import Foundation
 
 /// Static mapper for converting between DTO and Domain representations of User.
-/// Realm mapping methods will be added in task 2.8 when UserRealmModel is created.
+/// Realm mapping methods will be added when UserRealmModel is created.
 /// All mapping functions are pure — no side effects, deterministic for same input.
 struct UserMapper {
     
@@ -32,6 +32,23 @@ struct UserMapper {
             city: city,
             latitude: latitude,
             longitude: longitude
+        )
+    }
+    
+    // MARK: - Realm → Domain
+    
+    /// Converts a Realm UserRealmModel to a domain User entity.
+    /// - Parameter realm: The Realm model instance
+    /// - Returns: A domain User entity
+    static func toDomain(_ realm: UserRealmModel) -> User {
+        User(
+            id: realm.id,
+            name: realm.name,
+            email: realm.email,
+            phone: realm.phone,
+            city: realm.city,
+            latitude: realm.latitude,
+            longitude: realm.longitude
         )
     }
     
@@ -63,5 +80,27 @@ struct UserMapper {
             phone: user.phone ?? "",
             address: address
         )
+    }
+    
+    // MARK: - Domain → Realm
+    
+    /// Converts a domain User entity to a Realm UserRealmModel.
+    /// If an existing Realm model with the same ID is provided, it is updated in place.
+    /// - Parameters:
+    ///   - user: The domain User entity
+    ///   - existing: Optional existing Realm model to update (avoids duplicate primary keys)
+    /// - Returns: A UserRealmModel ready for Realm write transaction
+    @discardableResult
+    static func toRealm(_ user: User, existing: UserRealmModel? = nil) -> UserRealmModel {
+        let model = existing ?? UserRealmModel()
+        model.id = user.id
+        model.name = user.name
+        model.email = user.email
+        model.phone = user.phone
+        model.city = user.city
+        model.latitude = user.latitude
+        model.longitude = user.longitude
+        // Note: isDeleted is preserved from existing or defaults to false
+        return model
     }
 }

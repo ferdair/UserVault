@@ -11,6 +11,11 @@
 		D12C5C5A2FAFC76100C73406 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5AC02FAF79A500C73406 /* Alamofire */; };
 		D1DED6432FAFDC6D0009B0A8 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6422FAFDC6D0009B0A8 /* RealmSwift */; };
 		D1DED6442FAFDC6D0009B0A8 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6422FAFDC6D0009B0A8 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D1DED6482FAFDDC80009B0A8 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6472FAFDDC80009B0A8 /* RealmSwift */; };
+		D1DED6492FAFDDC80009B0A8 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6472FAFDDC80009B0A8 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D1DED64C2FAFDDD90009B0A8 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D1DED64B2FAFDDD90009B0A8 /* Alamofire */; };
+		D1DED64E2FAFDDDF0009B0A8 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D1DED64D2FAFDDDF0009B0A8 /* RealmSwift */; };
+		D1DED64F2FAFDDDF0009B0A8 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D1DED64D2FAFDDDF0009B0A8 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,6 +43,28 @@
 			dstSubfolderSpec = 10;
 			files = (
 				D1DED6442FAFDC6D0009B0A8 /* RealmSwift in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1DED64A2FAFDDC80009B0A8 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				D1DED6492FAFDDC80009B0A8 /* RealmSwift in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1DED6502FAFDDDF0009B0A8 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				D1DED64F2FAFDDDF0009B0A8 /* RealmSwift in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -82,6 +109,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1DED6482FAFDDC80009B0A8 /* RealmSwift in Frameworks */,
 				D12C5C5A2FAFC76100C73406 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -90,6 +118,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1DED64E2FAFDDDF0009B0A8 /* RealmSwift in Frameworks */,
+				D1DED64C2FAFDDD90009B0A8 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +189,7 @@
 				D12C5A9E2FAF79A500C73406 /* Sources */,
 				D12C5A9F2FAF79A500C73406 /* Frameworks */,
 				D12C5AA02FAF79A500C73406 /* Resources */,
+				D1DED64A2FAFDDC80009B0A8 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -171,6 +202,7 @@
 			name = UserVaultTests;
 			packageProductDependencies = (
 				D12C5AC02FAF79A500C73406 /* Alamofire */,
+				D1DED6472FAFDDC80009B0A8 /* RealmSwift */,
 			);
 			productName = UserVaultTests;
 			productReference = D12C5AA22FAF79A500C73406 /* UserVaultTests.xctest */;
@@ -183,6 +215,7 @@
 				D12C5AA82FAF79A500C73406 /* Sources */,
 				D12C5AA92FAF79A500C73406 /* Frameworks */,
 				D12C5AAA2FAF79A500C73406 /* Resources */,
+				D1DED6502FAFDDDF0009B0A8 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -194,6 +227,8 @@
 			);
 			name = UserVaultUITests;
 			packageProductDependencies = (
+				D1DED64B2FAFDDD90009B0A8 /* Alamofire */,
+				D1DED64D2FAFDDDF0009B0A8 /* RealmSwift */,
 			);
 			productName = UserVaultUITests;
 			productReference = D12C5AAC2FAF79A500C73406 /* UserVaultUITests.xctest */;
@@ -641,6 +676,21 @@
 			productName = Alamofire;
 		};
 		D1DED6422FAFDC6D0009B0A8 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		D1DED6472FAFDDC80009B0A8 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		D1DED64B2FAFDDD90009B0A8 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		D1DED64D2FAFDDDF0009B0A8 /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */;
 			productName = RealmSwift;

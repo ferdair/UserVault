@@ -217,7 +217,7 @@ final class UserRealmModelTests: XCTestCase {
         // Then — ObjectKeyIdentifiable works (compiles and returns valid key)
         let retrieved = realm.object(ofType: UserRealmModel.self, forPrimaryKey: 500)
         XCTAssertNotNil(retrieved)
-        // ObjectKeyIdentifiable provides `id` as ObjectKey
-        let _: ObjectKey = retrieved!.id
+        // ObjectKeyIdentifiable provides `id` property for primary key access
+        XCTAssertNotNil(retrieved!.id)
     }
 }

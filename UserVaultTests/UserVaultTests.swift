@@ -5,13 +5,13 @@
 //  Created by Fernando Dair Sanchez Gomez on 9/5/26.
 //
 
-import Testing
+import XCTest
 @testable import UserVault
 
-struct UserVaultTests {
+final class UserVaultTests: XCTestCase {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    func testExample() async throws {
+        // Write your test here and use APIs like `XCTAssertEqual(...)` to check expected conditions.
     }
 
 }

@@ -3,11 +3,10 @@
 //  UserVault
 //
 //  PR 2C — Realm Persistence Layer
-//  WIP: RealmSwift import commented until SPM configuration is fixed
 //
 
 import Foundation
- import RealmSwift  // TODO: Uncomment when RealmSwift SPM is working
+import RealmSwift
 
 /// Centralized Realm configuration for the application.
 enum RealmConfiguration {

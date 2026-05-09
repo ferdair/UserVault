@@ -9,10 +9,8 @@
 /* Begin PBXBuildFile section */
 		D12C5C592FAFC76100C73406 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5AC02FAF79A500C73406 /* Alamofire */; };
 		D12C5C5A2FAFC76100C73406 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5AC02FAF79A500C73406 /* Alamofire */; };
-		D12C5DF22FAFD85900C73406 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5DF12FAFD85900C73406 /* Realm */; };
-		D12C5DF42FAFD85900C73406 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D12C5DF32FAFD85900C73406 /* RealmSwift */; };
-		D12C5DF52FAFD93D00C73406 /* Realm in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D12C5DF12FAFD85900C73406 /* Realm */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		D12C5DF62FAFD93E00C73406 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D12C5DF32FAFD85900C73406 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D1DED6432FAFDC6D0009B0A8 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6422FAFDC6D0009B0A8 /* RealmSwift */; };
+		D1DED6442FAFDC6D0009B0A8 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = D1DED6422FAFDC6D0009B0A8 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,8 +37,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				D12C5DF62FAFD93E00C73406 /* RealmSwift in Embed Frameworks */,
-				D12C5DF52FAFD93D00C73406 /* Realm in Embed Frameworks */,
+				D1DED6442FAFDC6D0009B0A8 /* RealmSwift in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -76,8 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D12C5DF42FAFD85900C73406 /* RealmSwift in Frameworks */,
-				D12C5DF22FAFD85900C73406 /* Realm in Frameworks */,
+				D1DED6432FAFDC6D0009B0A8 /* RealmSwift in Frameworks */,
 				D12C5C592FAFC76100C73406 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -150,8 +146,7 @@
 			name = UserVault;
 			packageProductDependencies = (
 				D12C5AC02FAF79A500C73406 /* Alamofire */,
-				D12C5DF12FAFD85900C73406 /* Realm */,
-				D12C5DF32FAFD85900C73406 /* RealmSwift */,
+				D1DED6422FAFDC6D0009B0A8 /* RealmSwift */,
 			);
 			productName = UserVault;
 			productReference = D12C5A952FAF79A300C73406 /* UserVault.app */;
@@ -238,7 +233,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */,
-				D12C5DF02FAFD85900C73406 /* XCRemoteSwiftPackageReference "realm-swift" */,
+				D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D12C5A962FAF79A300C73406 /* Products */;
@@ -629,7 +624,7 @@
 				minimumVersion = 5.9.0;
 			};
 		};
-		D12C5DF02FAFD85900C73406 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+		D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift.git";
 			requirement = {
@@ -645,14 +640,9 @@
 			package = D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
 		};
-		D12C5DF12FAFD85900C73406 /* Realm */ = {
+		D1DED6422FAFDC6D0009B0A8 /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = D12C5DF02FAFD85900C73406 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = Realm;
-		};
-		D12C5DF32FAFD85900C73406 /* RealmSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D12C5DF02FAFD85900C73406 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			package = D1DED5DC2FAFDB5E0009B0A8 /* XCRemoteSwiftPackageReference "realm-swift" */;
 			productName = RealmSwift;
 		};
 /* End XCSwiftPackageProductDependency section */

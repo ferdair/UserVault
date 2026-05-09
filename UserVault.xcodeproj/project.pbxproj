@@ -112,6 +112,7 @@
 			);
 			name = UserVault;
 			packageProductDependencies = (
+				D12C5AC02FAF79A500C73406 /* Alamofire */,
 			);
 			productName = UserVault;
 			productReference = D12C5A952FAF79A300C73406 /* UserVault.app */;
@@ -135,6 +136,7 @@
 			);
 			name = UserVaultTests;
 			packageProductDependencies = (
+				D12C5AC02FAF79A500C73406 /* Alamofire */,
 			);
 			productName = UserVaultTests;
 			productReference = D12C5AA22FAF79A500C73406 /* UserVaultTests.xctest */;
@@ -195,6 +197,9 @@
 			);
 			mainGroup = D12C5A8C2FAF79A300C73406;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D12C5A962FAF79A300C73406 /* Products */;
 			projectDirPath = "";
@@ -267,6 +272,25 @@
 			targetProxy = D12C5AAD2FAF79A500C73406 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D12C5AC02FAF79A500C73406 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D12C5ABF2FAF79A500C73406 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D12C5AB42FAF79A500C73406 /* Debug */ = {

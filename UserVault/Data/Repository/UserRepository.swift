@@ -12,9 +12,9 @@ import RealmSwift
 /// Realm-backed implementation of `UserRepositoryProtocol` with API hybrid strategy.
 ///
 /// **Strategy** (per `docs/architecture.md`):
-/// - **Fetch**: Try API first → cache to Realm → return. On failure: serve from Realm.
-/// - **Create** (negative ID): POST to API → save returned DTO to Realm.
-/// - **Update** (positive ID): Save to Realm locally (jsonplaceholder is read-only).
+/// - **Fetch**: Try API first → cache to Realm → return all Realm users. On failure: serve from Realm.
+/// - **Save** (negative ID): Save directly to Realm (jsonplaceholder is fake — POSTs don't persist).
+/// - **Save** (positive ID): Save to Realm locally (jsonplaceholder is read-only).
 /// - **Delete**: Try DELETE on API → always do local logical delete.
 ///
 /// Uses logical delete pattern: `delete(id:)` sets `isDeleted = true`.
@@ -58,20 +58,15 @@ final class UserRepository: UserRepositoryProtocol {
                 }
                 let apiUsers = dtos.map(UserMapper.toDomain)
                 try cacheAll(apiUsers)
-
-                // Preserve locally-created users (negative IDs) not yet synced to API.
-                // cacheAll() does UPSERT by primary key, so it doesn't delete local users,
-                // but the API payload doesn't include them — we must merge them explicitly.
-                let localUsers = realm.objects(UserRealmModel.self)
-                    .filter("id < 0 AND isDeleted == false")
-                    .map(UserMapper.toDomain)
-
-                return apiUsers + localUsers
             } catch {
                 // API failed — fall through to Realm
             }
         }
-        // Offline fallback
+
+        // Return ALL non-deleted users from Realm.
+        // API users were already cached via cacheAll() (UPSERT by primary key),
+        // and locally-created users (negative IDs) are preserved in Realm.
+        // No manual merge needed — Realm is the single source of truth.
         let results = realm.objects(UserRealmModel.self).filter("isDeleted == false")
         return results.map(UserMapper.toDomain)
     }
@@ -103,29 +98,26 @@ final class UserRepository: UserRepositoryProtocol {
         return UserMapper.toDomain(model)
     }
 
-    /// Saves a user with hybrid strategy.
-    /// - Local-only users (negative ID): POSTs to API, caches returned DTO.
-    /// - Users from API (positive ID): saves to Realm locally only.
+    /// Saves a user to the local Realm store.
+    /// - Local-only users (negative ID): saved directly to Realm — jsonplaceholder is fake,
+    ///   POSTs are not persisted server-side.
+    /// - Users from API (positive ID): saved locally only — jsonplaceholder is read-only.
     /// - Parameter user: The domain `User` entity to persist.
     func save(_ user: User) async throws {
-        // Local-only user → POST to API to get a real ID
-        if let client = apiClient, user.id < 0 {
-            do {
-                let dto = UserMapper.toDTO(user)
-                let returned: UserDTO = try await retry {
-                    try await client.request(.createUser(dto: dto))
-                }
-                let apiUser = UserMapper.toDomain(returned)
-                try realm.write {
-                    let model = UserMapper.toRealm(apiUser)
-                    realm.add(model, update: .modified)
-                }
-                return
-            } catch {
-                // API failed — save locally with the original negative ID
+        // Local-only users (negative ID): save directly to Realm.
+        // jsonplaceholder is a fake API — it doesn't persist POST/PUT requests.
+        // Calling the API would return a mock response with id: 101 that
+        // overwrites our local user and gets lost on the next fetchAll().
+        if user.id < 0 {
+            try realm.write {
+                let model = UserMapper.toRealm(user)
+                realm.add(model, update: .modified)
             }
+            return
         }
-        // Local save (Realm handles insert vs update by primary key)
+
+        // Users from API (positive ID): save locally only.
+        // jsonplaceholder is read-only — POST/PUT are ignored server-side.
         try realm.write {
             let model = UserMapper.toRealm(user)
             realm.add(model, update: .modified)

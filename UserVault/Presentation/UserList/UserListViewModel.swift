@@ -24,11 +24,20 @@ final class UserListViewModel: ObservableObject {
     // MARK: - Dependencies
 
     private let repository: UserRepositoryProtocol
+    private var cancellables = Set<AnyCancellable>()
 
     // MARK: - Init
 
     init(repository: UserRepositoryProtocol) {
         self.repository = repository
+
+        // Listen for cross-view refresh triggers (e.g., user created on another screen).
+        NotificationCenter.default.publisher(for: .userCreated)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                Task { await self?.refresh() }
+            }
+            .store(in: &cancellables)
     }
 
     // MARK: - Public API

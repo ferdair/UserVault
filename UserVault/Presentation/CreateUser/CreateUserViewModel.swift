@@ -94,8 +94,17 @@ final class CreateUserViewModel: ObservableObject {
         do {
             try await repository.save(newUser)
             userCreated = true
+            NotificationCenter.default.post(name: .userCreated, object: nil)
         } catch {
             errorMessage = error.userFriendlyMessage
         }
     }
+}
+
+// MARK: - Notification Names
+
+extension Notification.Name {
+    /// Posted when a new user is successfully created.
+    /// Observers (e.g., UserListViewModel) use this to refresh their data.
+    static let userCreated = Notification.Name("com.uservault.userCreated")
 }

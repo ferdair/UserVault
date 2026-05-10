@@ -20,6 +20,8 @@ final class UserDetailViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
     @Published var isDeleted = false
+    @Published var showSuccess = false
+    @Published var successMessage: String?
 
     // MARK: - Editable Bindings
 
@@ -104,8 +106,10 @@ final class UserDetailViewModel: ObservableObject {
             try await repository.save(updatedUser)
             user = updatedUser
             isEditing = false
+            successMessage = "User updated successfully."
+            showSuccess = true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userFriendlyMessage
         }
     }
 
@@ -121,7 +125,7 @@ final class UserDetailViewModel: ObservableObject {
             try await repository.delete(id: user.id)
             isDeleted = true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userFriendlyMessage
         }
     }
 }

@@ -47,7 +47,8 @@ final class UserRepository: UserRepositoryProtocol {
     // MARK: - UserRepositoryProtocol
 
     /// Fetches all users with hybrid strategy: API first, Realm fallback.
-    /// On API success, caches results to Realm before returning.
+    /// On API success, caches results to Realm and merges with locally-created users
+    /// (negative IDs) that haven't been synced to the API yet.
     /// On API failure, serves cached users from Realm.
     func fetchAll() async throws -> [User] {
         if let client = apiClient {
@@ -55,9 +56,17 @@ final class UserRepository: UserRepositoryProtocol {
                 let dtos: [UserDTO] = try await retry {
                     try await client.request(.getUsers)
                 }
-                let users = dtos.map(UserMapper.toDomain)
-                try cacheAll(users)
-                return users
+                let apiUsers = dtos.map(UserMapper.toDomain)
+                try cacheAll(apiUsers)
+
+                // Preserve locally-created users (negative IDs) not yet synced to API.
+                // cacheAll() does UPSERT by primary key, so it doesn't delete local users,
+                // but the API payload doesn't include them — we must merge them explicitly.
+                let localUsers = realm.objects(UserRealmModel.self)
+                    .filter("id < 0 AND isDeleted == false")
+                    .map(UserMapper.toDomain)
+
+                return apiUsers + localUsers
             } catch {
                 // API failed — fall through to Realm
             }

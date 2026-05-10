@@ -18,6 +18,11 @@ struct UserListView: View {
     @ObservedObject var coordinator: UserFlowCoordinator
     @StateObject private var viewModel: UserListViewModel
 
+    // MARK: - Local State
+
+    @State private var showDeleteConfirmation = false
+    @State private var userToDelete: User?
+
     // MARK: - Init
 
     init(coordinator: UserFlowCoordinator) {
@@ -33,12 +38,16 @@ struct UserListView: View {
         List {
             if viewModel.isLoading && viewModel.users.isEmpty {
                 loadingSection
-            } else if viewModel.users.isEmpty {
+            } else if !viewModel.isLoading && viewModel.users.isEmpty {
                 emptySection
             } else {
                 usersSection
             }
         }
+        .background(PullToRefresh(
+            isRefreshing: $viewModel.isRefreshing,
+            onRefresh: { Task { await viewModel.refresh() } }
+        ))
         .navigationTitle("Users")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -48,17 +57,33 @@ struct UserListView: View {
                     Image(systemName: "plus")
                 }
                 .accessibilityLabel("Create User")
+                .disabled(viewModel.isLoading || viewModel.isRefreshing)
             }
         }
-        // iOS 15.6: .refreshable is iOS 16+. Rely on .task for initial load.
-        // Pull-to-refresh can be added later via UIRefreshControl wrapper.
         .alert("Error", isPresented: errorBinding) {
             Button("OK") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
+        .alert("Delete User", isPresented: $showDeleteConfirmation) {
+            Button("Delete", role: .destructive) {
+                if let user = userToDelete {
+                    Task { await viewModel.deleteUser(id: user.id) }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            if let user = userToDelete {
+                Text("Are you sure you want to delete \"\(user.name)\"? This action cannot be undone.")
+            }
+        }
         .task {
             await viewModel.loadUsers()
+        }
+        .onChange(of: coordinator.showCreateUser) { showing in
+            if !showing {
+                Task { await viewModel.refresh() }
+            }
         }
     }
 
@@ -102,7 +127,8 @@ struct UserListView: View {
                 }
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     Button(role: .destructive) {
-                        Task { await viewModel.deleteUser(id: user.id) }
+                        userToDelete = user
+                        showDeleteConfirmation = true
                     } label: {
                         Label("Delete", systemImage: "trash")
                     }
@@ -143,6 +169,88 @@ private struct UserRowView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+// MARK: - Pull-to-Refresh (iOS 15.6 Compatible)
+
+/// Adds a `UIRefreshControl` to the underlying `UITableView` of a SwiftUI `List`.
+/// Required because `.refreshable` is iOS 16+.
+private struct PullToRefresh: UIViewRepresentable {
+    @Binding var isRefreshing: Bool
+    let onRefresh: () -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(isRefreshing: $isRefreshing, onRefresh: onRefresh)
+    }
+
+    func makeUIView(context: Context) -> UIView {
+        UIView()
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        guard let tableView = findTableView(from: uiView) else { return }
+
+        // Lazily create the refresh control.
+        if tableView.refreshControl == nil {
+            let refreshControl = UIRefreshControl()
+            refreshControl.addTarget(
+                context.coordinator,
+                action: #selector(Coordinator.handleRefresh),
+                for: .valueChanged
+            )
+            tableView.refreshControl = refreshControl
+            context.coordinator.refreshControl = refreshControl
+        }
+
+        // Sync isRefreshing binding with the UIRefreshControl.
+        if isRefreshing {
+            if !(tableView.refreshControl?.isRefreshing ?? false) {
+                tableView.refreshControl?.beginRefreshing()
+            }
+        } else {
+            tableView.refreshControl?.endRefreshing()
+        }
+    }
+
+    /// Walks up the view hierarchy from the background view to locate the
+    /// `UITableView` backing the SwiftUI `List`.
+    private func findTableView(from view: UIView) -> UITableView? {
+        var current: UIView? = view.superview
+        while let parent = current {
+            if let found = searchSubviews(for: UITableView.self, in: parent) {
+                return found
+            }
+            current = parent.superview
+        }
+        return nil
+    }
+
+    private func searchSubviews<T: UIView>(for type: T.Type, in view: UIView) -> T? {
+        for subview in view.subviews {
+            if let match = subview as? T {
+                return match
+            }
+            if let found = searchSubviews(for: type, in: subview) {
+                return found
+            }
+        }
+        return nil
+    }
+
+    final class Coordinator: NSObject {
+        @Binding var isRefreshing: Bool
+        let onRefresh: () -> Void
+        weak var refreshControl: UIRefreshControl?
+
+        init(isRefreshing: Binding<Bool>, onRefresh: @escaping () -> Void) {
+            self._isRefreshing = isRefreshing
+            self.onRefresh = onRefresh
+        }
+
+        @objc func handleRefresh() {
+            onRefresh()
+        }
     }
 }
 

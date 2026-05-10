@@ -18,6 +18,10 @@ struct UserDetailView: View {
     @ObservedObject var coordinator: UserFlowCoordinator
     @StateObject private var viewModel: UserDetailViewModel
 
+    // MARK: - Local State
+
+    @State private var showDeleteConfirmation = false
+
     // MARK: - Init
 
     init(user: User, coordinator: UserFlowCoordinator) {
@@ -62,6 +66,19 @@ struct UserDetailView: View {
             Button("OK") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
+        }
+        .alert("Success", isPresented: $viewModel.showSuccess) {
+            Button("OK") { viewModel.showSuccess = false }
+        } message: {
+            Text(viewModel.successMessage ?? "")
+        }
+        .alert("Delete User", isPresented: $showDeleteConfirmation) {
+            Button("Delete", role: .destructive) {
+                Task { await viewModel.deleteUser() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Are you sure you want to delete \"\(viewModel.user.name)\"? This action cannot be undone.")
         }
         .onChange(of: viewModel.isDeleted) { deleted in
             if deleted { coordinator.goBack() }
@@ -128,7 +145,7 @@ struct UserDetailView: View {
                 }
             } else {
                 Button("Delete User", role: .destructive) {
-                    Task { await viewModel.deleteUser() }
+                    showDeleteConfirmation = true
                 }
                 .disabled(viewModel.isLoading)
             }

@@ -18,6 +18,7 @@ final class UserListViewModel: ObservableObject {
 
     @Published var users: [User] = []
     @Published var isLoading = false
+    @Published var isRefreshing = false
     @Published var errorMessage: String?
 
     // MARK: - Dependencies
@@ -33,7 +34,8 @@ final class UserListViewModel: ObservableObject {
     // MARK: - Public API
 
     /// Loads users from the repository.
-    /// Called on appear and on pull-to-refresh.
+    /// Called on appear (shows fullscreen loading) and on pull-to-refresh
+    /// (shows refresh spinner via `refresh()`).
     @MainActor
     func loadUsers() async {
         isLoading = true
@@ -43,7 +45,23 @@ final class UserListViewModel: ObservableObject {
         do {
             users = try await repository.fetchAll()
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userFriendlyMessage
+        }
+    }
+
+    /// Refreshes users for pull-to-refresh.
+    /// Uses `isRefreshing` instead of `isLoading` so the UI shows
+    /// the refresh spinner rather than a fullscreen overlay.
+    @MainActor
+    func refresh() async {
+        isRefreshing = true
+        errorMessage = nil
+        defer { isRefreshing = false }
+
+        do {
+            users = try await repository.fetchAll()
+        } catch {
+            errorMessage = error.userFriendlyMessage
         }
     }
 
@@ -56,7 +74,7 @@ final class UserListViewModel: ObservableObject {
             try await repository.delete(id: id)
             users.removeAll { $0.id == id }
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userFriendlyMessage
         }
     }
 }

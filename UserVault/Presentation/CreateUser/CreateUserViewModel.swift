@@ -73,7 +73,7 @@ final class CreateUserViewModel: ObservableObject {
                 longitude = location.coordinate.longitude
             } catch {
                 // Location is optional — log but don't block creation
-                errorMessage = "Could not capture location: \(error.localizedDescription)"
+                errorMessage = error.userFriendlyMessage
             }
         }
 
@@ -95,7 +95,7 @@ final class CreateUserViewModel: ObservableObject {
             try await repository.save(newUser)
             userCreated = true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userFriendlyMessage
         }
     }
 }
